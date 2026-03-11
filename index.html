@@ -38,6 +38,63 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* ── PIN SCREEN ── */
+  #pin-screen {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+  }
+  #pin-screen.hidden { display: none; }
+
+  .pin-logo {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--amber), var(--amber2));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-weight: 700; font-size: 22px; color: #080b0f;
+  }
+  .pin-title {
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .pin-dots { display: flex; gap: 16px; }
+  .pin-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid var(--border); background: transparent; transition: all 0.15s;
+  }
+  .pin-dot.filled { background: var(--amber); border-color: var(--amber); }
+  .pin-dot.error  { background: var(--red); border-color: var(--red); animation: shake 0.35s ease; }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25%     { transform: translateX(-8px); }
+    75%     { transform: translateX(8px); }
+  }
+
+  .pin-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 72px);
+    gap: 12px;
+  }
+  .pin-btn {
+    width: 72px; height: 72px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font-size: 22px; font-family: var(--mono);
+    cursor: pointer; transition: all 0.12s;
+    display: flex; align-items: center; justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pin-btn:hover  { background: var(--surface2); border-color: var(--amber); }
+  .pin-btn:active { transform: scale(0.88); background: var(--surface3); }
+  .pin-btn.empty  { border: none; background: transparent; cursor: default; pointer-events: none; }
+  .pin-btn.del    { font-size: 18px; color: var(--muted); }
+
   /* scrollbar */
   ::-webkit-scrollbar { width: 4px; }
   ::-webkit-scrollbar-track { background: var(--bg); }
@@ -56,59 +113,28 @@
     z-index: 100;
     backdrop-filter: blur(12px);
   }
-
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
+  .logo { display: flex; align-items: center; gap: 10px; }
   .logo-mark {
-    width: 34px;
-    height: 34px;
+    width: 34px; height: 34px;
     background: linear-gradient(135deg, var(--amber), var(--amber2));
     border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: 13px;
-    color: #080b0f;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-weight: 700; font-size: 13px; color: #080b0f;
     flex-shrink: 0;
   }
-
   .logo-text { font-size: 15px; font-weight: 600; letter-spacing: 0.01em; }
   .logo-sub { font-size: 10px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; font-family: var(--mono); }
-
   .header-right { display: flex; align-items: center; gap: 12px; }
-
-  #clock {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-  }
-
+  #clock { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.05em; }
   .status-live {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 10px;
-    color: var(--green);
-    font-family: var(--mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    display: flex; align-items: center; gap: 5px;
+    font-size: 10px; color: var(--green); font-family: var(--mono);
+    letter-spacing: 0.06em; text-transform: uppercase;
   }
-
   .pulse {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--green);
-    animation: pulse 2s infinite;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green); animation: pulse 2s infinite;
   }
-
   @keyframes pulse {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.4; transform: scale(0.8); }
@@ -123,16 +149,13 @@
     max-width: 1440px;
     margin: 0 auto;
   }
-
   @media (max-width: 1024px) {
     .main { grid-template-columns: 1fr 1fr; }
     .projects-card, .pipeline-card, .tools-card { grid-column: 1 / 3; }
   }
-
   @media (max-width: 640px) {
     .main { grid-template-columns: 1fr; padding: 12px; gap: 12px; }
-    .projects-card, .pipeline-card, .tools-card,
-    .span-2 { grid-column: 1 / 2; }
+    .projects-card, .pipeline-card, .tools-card, .span-2 { grid-column: 1 / 2; }
     header { padding: 12px 16px; }
     #clock { display: none; }
   }
@@ -145,12 +168,10 @@
     padding: 16px 18px;
     animation: fadeUp 0.4s ease both;
   }
-
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(8px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-
   .card:nth-child(1) { animation-delay: 0.05s; }
   .card:nth-child(2) { animation-delay: 0.10s; }
   .card:nth-child(3) { animation-delay: 0.15s; }
@@ -161,36 +182,21 @@
   .card:nth-child(8) { animation-delay: 0.40s; }
 
   .card-title {
-    font-size: 10px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    margin-bottom: 14px;
-    font-family: var(--mono);
-    display: flex;
-    align-items: center;
-    gap: 7px;
+    font-size: 10px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--muted); margin-bottom: 14px;
+    font-family: var(--mono); display: flex; align-items: center; gap: 7px;
   }
-
   .card-title .ct-icon { font-size: 12px; }
-
   .projects-card { grid-column: 1 / 3; }
   .pipeline-card { grid-column: 1 / 3; }
   .tools-card    { grid-column: 1 / 4; }
 
   /* ── BADGES ── */
   .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px 8px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 500;
-    white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 20px;
+    font-size: 11px; font-weight: 500; white-space: nowrap;
   }
-
   .badge-green  { background: rgba(29,217,138,.1);  color: var(--green);  border: 1px solid rgba(29,217,138,.2); }
   .badge-yellow { background: rgba(245,200,66,.1);  color: var(--yellow); border: 1px solid rgba(245,200,66,.2); }
   .badge-red    { background: rgba(255,77,106,.1);  color: var(--red);    border: 1px solid rgba(255,77,106,.2); }
@@ -201,253 +207,143 @@
 
   /* ── PROJECTS ── */
   .project-header {
-    display: grid;
-    grid-template-columns: 8px 1fr 120px 130px 1fr;
-    gap: 12px;
-    padding: 0 0 8px;
-    border-bottom: 1px solid var(--border);
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-family: var(--mono);
+    display: grid; grid-template-columns: 8px 1fr 120px 130px 1fr;
+    gap: 12px; padding: 0 0 8px; border-bottom: 1px solid var(--border);
+    font-size: 10px; color: var(--muted); letter-spacing: 0.1em;
+    text-transform: uppercase; font-family: var(--mono);
   }
-
   .project-row {
-    display: grid;
-    grid-template-columns: 8px 1fr 120px 130px 1fr;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    transition: background 0.15s;
+    display: grid; grid-template-columns: 8px 1fr 120px 130px 1fr;
+    align-items: center; gap: 12px; padding: 10px 0;
+    border-bottom: 1px solid var(--border); transition: background 0.15s;
   }
-
   .project-row:last-child { border-bottom: none; }
   .project-row:hover { background: var(--surface2); margin: 0 -18px; padding: 10px 18px; border-radius: 8px; }
-
   @media (max-width: 640px) {
     .project-header { display: none; }
-    .project-row {
-      grid-template-columns: 8px 1fr auto;
-      grid-template-rows: auto auto;
-    }
-    .project-row .proj-vertical,
-    .project-row .proj-next { display: none; }
+    .project-row { grid-template-columns: 8px 1fr auto; grid-template-rows: auto auto; }
+    .project-row .proj-vertical, .project-row .proj-next { display: none; }
   }
-
   .status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
   .proj-name  { font-weight: 500; font-size: 13px; }
   .proj-next  { font-size: 12px; color: var(--muted); }
 
-  /* ── TASKS / ACTIONS ── */
+  /* ── ACTIONS ── */
   .action-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
   }
-
   .action-item:last-child { border-bottom: none; }
-
   .priority-ring {
-    flex-shrink: 0;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: 700;
-    font-family: var(--mono);
-    margin-top: 1px;
+    flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; font-family: var(--mono); margin-top: 1px;
   }
-
   .p1 { background: rgba(255,77,106,.15);  color: var(--red);    border: 1px solid rgba(255,77,106,.3); }
   .p2 { background: rgba(245,200,66,.15);  color: var(--yellow); border: 1px solid rgba(245,200,66,.3); }
   .p3 { background: rgba(74,158,255,.15);  color: var(--blue);   border: 1px solid rgba(74,158,255,.3); }
   .p4 { background: rgba(90,100,120,.1);   color: var(--muted);  border: 1px solid rgba(90,100,120,.2); }
-
   .action-text { font-size: 13px; line-height: 1.4; }
   .action-sub  { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
   /* ── SUBSCRIPTIONS ── */
   .sub-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 9px 0;
-    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 0; border-bottom: 1px solid var(--border);
   }
-
   .sub-row:last-child { border-bottom: none; }
-  .sub-name  { font-size: 13px; font-weight: 500; }
-  .sub-note  { font-size: 11px; color: var(--muted); margin-top: 1px; }
-  .sub-cost  { font-family: var(--mono); font-size: 13px; color: var(--amber); font-weight: 700; }
-
+  .sub-name { font-size: 13px; font-weight: 500; }
+  .sub-note { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .sub-cost { font-family: var(--mono); font-size: 13px; color: var(--amber); font-weight: 700; }
   .sub-total {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
-    font-weight: 600;
-    font-size: 13px;
+    display: flex; justify-content: space-between;
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+    font-weight: 600; font-size: 13px;
   }
 
   /* ── PIPELINE ── */
-  .pipeline {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-top: 4px;
-  }
-
+  .pipeline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
   .pipe-step {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 11px;
-    text-align: center;
-    min-width: 80px;
-    font-family: var(--mono);
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-size: 11px;
+    text-align: center; min-width: 80px; font-family: var(--mono);
   }
-
   .pipe-step .ps-label { font-size: 10px; color: var(--muted); margin-top: 3px; }
   .pipe-step.done    { border-color: rgba(29,217,138,.4); color: var(--green); }
   .pipe-step.active  { border-color: rgba(245,166,35,.5); color: var(--amber); background: rgba(245,166,35,.05); }
   .pipe-step.pending { color: var(--muted); }
   .pipe-arrow        { color: var(--muted); font-size: 12px; flex-shrink: 0; }
 
-  /* ── TOOLS GRID ── */
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-    gap: 8px;
-  }
-
+  /* ── TOOLS ── */
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
   .tool-btn {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 8px;
-    cursor: pointer;
-    text-align: center;
-    transition: all 0.15s ease;
-    text-decoration: none;
-    color: var(--text);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 8px; cursor: pointer;
+    text-align: center; transition: all 0.15s ease;
+    text-decoration: none; color: var(--text);
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
   }
-
-  .tool-btn:hover {
-    border-color: var(--amber);
-    background: rgba(245,166,35,.05);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 20px rgba(245,166,35,.08);
-  }
-
+  .tool-btn:hover { border-color: var(--amber); background: rgba(245,166,35,.05); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(245,166,35,.08); }
   .tool-icon { font-size: 18px; }
   .tool-name { font-size: 11px; font-weight: 500; }
   .tool-cat  { font-size: 10px; color: var(--muted); font-family: var(--mono); }
 
   /* ── SECURITY ── */
   .security-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px;
   }
-
   .security-item:last-child { border-bottom: none; }
 
   /* ── PC STATS ── */
-  .stats-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-
-  .stat-box {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-  }
-
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
   .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-family: var(--mono); }
   .stat-value { font-size: 14px; font-weight: 600; margin-top: 3px; color: var(--amber); font-family: var(--mono); }
 
-  /* ── IDEAS PARKING ── */
-  .idea-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
+  /* ── IDEAS ── */
+  .idea-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
   .idea-item:last-child { border-bottom: none; }
-  .idea-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--purple);
-    margin-top: 6px;
-    flex-shrink: 0;
-  }
-
+  .idea-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); margin-top: 6px; flex-shrink: 0; }
   .idea-text { font-size: 12px; line-height: 1.5; }
   .idea-date { font-size: 10px; color: var(--muted); font-family: var(--mono); margin-top: 2px; }
 
   /* ── TASK QUEUE ── */
-  .task-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 12px;
-  }
-
+  .task-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
   .task-item:last-child { border-bottom: none; }
-  .task-num {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--muted);
-    width: 28px;
-    flex-shrink: 0;
-  }
-
+  .task-num { font-family: var(--mono); font-size: 10px; color: var(--muted); width: 28px; flex-shrink: 0; }
   .task-name { flex: 1; }
   .task-status { flex-shrink: 0; }
-
-  /* divider */
-  .divider {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 12px 0;
-  }
-
-  .section-label {
-    font-size: 10px;
-    color: var(--muted);
-    font-family: var(--mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
+  .section-label { font-size: 10px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
 </style>
 </head>
 <body>
+
+<!-- ── PIN SCREEN ── -->
+<div id="pin-screen">
+  <div class="pin-logo">CJ</div>
+  <div class="pin-title">Enter PIN to continue</div>
+  <div class="pin-dots">
+    <div class="pin-dot" id="d0"></div>
+    <div class="pin-dot" id="d1"></div>
+    <div class="pin-dot" id="d2"></div>
+    <div class="pin-dot" id="d3"></div>
+  </div>
+  <div class="pin-pad">
+    <button class="pin-btn" onclick="pinPress('1')">1</button>
+    <button class="pin-btn" onclick="pinPress('2')">2</button>
+    <button class="pin-btn" onclick="pinPress('3')">3</button>
+    <button class="pin-btn" onclick="pinPress('4')">4</button>
+    <button class="pin-btn" onclick="pinPress('5')">5</button>
+    <button class="pin-btn" onclick="pinPress('6')">6</button>
+    <button class="pin-btn" onclick="pinPress('7')">7</button>
+    <button class="pin-btn" onclick="pinPress('8')">8</button>
+    <button class="pin-btn" onclick="pinPress('9')">9</button>
+    <button class="pin-btn empty"></button>
+    <button class="pin-btn" onclick="pinPress('0')">0</button>
+    <button class="pin-btn del" onclick="pinDel()">⌫</button>
+  </div>
+</div>
 
 <header>
   <div class="logo">
@@ -459,20 +355,18 @@
   </div>
   <div class="header-right">
     <div id="clock">--:--</div>
-    <div class="status-live"><div class="pulse"></div><span class="hide-xs">LIVE</span></div>
+    <div class="status-live"><div class="pulse"></div><span>LIVE</span></div>
   </div>
 </header>
 
 <div class="main">
 
-  <!-- ── PROJECT BOARD ── -->
+  <!-- PROJECT BOARD -->
   <div class="card projects-card">
     <div class="card-title"><span class="ct-icon">📋</span> Project Board</div>
-
     <div class="project-header">
       <div></div><div>Project</div><div>Vertical</div><div>Status</div><div>Next Action</div>
     </div>
-
     <div class="project-row">
       <div class="status-dot" style="background:var(--green)"></div>
       <div><div class="proj-name">Master Control System</div></div>
@@ -480,15 +374,13 @@
       <div><span class="badge badge-green">✅ Complete</span></div>
       <div class="proj-next">Wire folder watcher (Task 008)</div>
     </div>
-
     <div class="project-row">
       <div class="status-dot" style="background:var(--amber)"></div>
       <div><div class="proj-name">Indago Atlas</div></div>
       <div class="proj-vertical"><span class="badge badge-amber">YouTube</span></div>
       <div><span class="badge badge-yellow">🟡 Active</span></div>
-      <div class="proj-next">Rewrite Video 2 script — fix perspective</div>
+      <div class="proj-next">⛔ Voice clone first → then Video 2 script</div>
     </div>
-
     <div class="project-row">
       <div class="status-dot" style="background:var(--red)"></div>
       <div><div class="proj-name">Sandwich Journal</div></div>
@@ -496,7 +388,6 @@
       <div><span class="badge badge-red">🔴 Blocked</span></div>
       <div class="proj-next">Open Etsy shop → write listing → live</div>
     </div>
-
     <div class="project-row">
       <div class="status-dot" style="background:var(--muted)"></div>
       <div><div class="proj-name">TPT (Sara)</div></div>
@@ -504,7 +395,6 @@
       <div><span class="badge badge-muted">⬜ Not Started</span></div>
       <div class="proj-next">Sara delivers top 10 resource list</div>
     </div>
-
     <div class="project-row">
       <div class="status-dot" style="background:var(--muted)"></div>
       <div><div class="proj-name">Dark Grid</div></div>
@@ -512,7 +402,6 @@
       <div><span class="badge badge-muted">🔵 Stalled</span></div>
       <div class="proj-next">Format manuscript → pen name → KDP</div>
     </div>
-
     <div class="project-row">
       <div class="status-dot" style="background:var(--blue)"></div>
       <div><div class="proj-name">POD Launchpad</div></div>
@@ -522,115 +411,78 @@
     </div>
   </div>
 
-  <!-- ── PRIORITY QUEUE ── -->
+  <!-- PRIORITY QUEUE -->
   <div class="card">
     <div class="card-title"><span class="ct-icon">⚡</span> Priority Queue</div>
-
     <div class="action-item">
       <div class="priority-ring p1">!</div>
-      <div>
-        <div class="action-text">Cancel CapCut subscription</div>
-        <div class="action-sub">Replaced by DaVinci — still billing</div>
-      </div>
+      <div><div class="action-text">Cancel CapCut subscription</div><div class="action-sub">Replaced by DaVinci — still billing</div></div>
     </div>
-
     <div class="action-item">
       <div class="priority-ring p1">!</div>
-      <div>
-        <div class="action-text">Check Sara's .edu email for M365</div>
-        <div class="action-sub">Free/discounted Family plan available</div>
-      </div>
+      <div><div class="action-text">Check Sara's .edu email for M365</div><div class="action-sub">Free/discounted Family plan available</div></div>
     </div>
-
+    <div class="action-item">
+      <div class="priority-ring p1">!</div>
+      <div><div class="action-text">Clone voice for Indago Atlas</div><div class="action-sub">youtube.com/watch?v=dhaEGEcXl1o — do BEFORE any new VO</div></div>
+    </div>
     <div class="action-item">
       <div class="priority-ring p2">2</div>
-      <div>
-        <div class="action-text">Deactivate DaVinci on old PC → install new</div>
-        <div class="action-sub">Single-seat Studio license</div>
-      </div>
+      <div><div class="action-text">Deactivate DaVinci on old PC → install new</div><div class="action-sub">Single-seat Studio license</div></div>
     </div>
-
     <div class="action-item">
       <div class="priority-ring p2">2</div>
-      <div>
-        <div class="action-text">Set sleep settings on new PC</div>
-        <div class="action-sub">Currently set to Never — restore preferred</div>
-      </div>
+      <div><div class="action-text">Set sleep settings on new PC</div><div class="action-sub">Currently set to Never</div></div>
     </div>
-
     <div class="action-item">
       <div class="priority-ring p3">3</div>
-      <div>
-        <div class="action-text">Open Etsy shop — Sandwich Journal</div>
-        <div class="action-sub">Product complete — $0 revenue until live</div>
-      </div>
+      <div><div class="action-text">Open Etsy shop — Sandwich Journal</div><div class="action-sub">Product complete — $0 revenue until live</div></div>
     </div>
-
-    <div class="action-item">
-      <div class="priority-ring p3">3</div>
-      <div>
-        <div class="action-text">Add Apify connector to Cowork</div>
-        <div class="action-sub">30-min setup — $5/mo web scraping</div>
-      </div>
-    </div>
-
     <div class="action-item">
       <div class="priority-ring p4">4</div>
-      <div>
-        <div class="action-text">Assess Descript — likely cancel</div>
-        <div class="action-sub">$16/mo — wrong tool for format</div>
-      </div>
+      <div><div class="action-text">Assess Descript — likely cancel</div><div class="action-sub">$16/mo — wrong tool for format</div></div>
     </div>
   </div>
 
-  <!-- ── COWORK TASK QUEUE ── -->
+  <!-- COWORK TASK QUEUE -->
   <div class="card">
     <div class="card-title"><span class="ct-icon">🤖</span> Cowork Task Queue</div>
-
     <div class="section-label">Pending</div>
-
     <div class="task-item">
       <div class="task-num">006</div>
       <div class="task-name">Infographics Show channel blueprint</div>
-      <div class="task-status"><span class="badge badge-yellow">Pending</span></div>
+      <div class="task-status"><span class="badge badge-green">Done</span></div>
     </div>
-
     <div class="task-item">
       <div class="task-num">003</div>
       <div class="task-name">Etsy health niche research</div>
       <div class="task-status"><span class="badge badge-yellow">Pending</span></div>
     </div>
-
     <div class="task-item">
       <div class="task-num">004</div>
       <div class="task-name">Dark Grid KDP launch plan</div>
       <div class="task-status"><span class="badge badge-yellow">Pending</span></div>
     </div>
-
     <div class="task-item">
       <div class="task-num">005</div>
       <div class="task-name">Sara TPT product briefs</div>
       <div class="task-status"><span class="badge badge-yellow">Pending</span></div>
     </div>
-
     <div class="task-item">
       <div class="task-num">007</div>
       <div class="task-name">Nightly context archive update</div>
       <div class="task-status"><span class="badge badge-blue">Recurring</span></div>
     </div>
-
     <div class="task-item">
       <div class="task-num">008</div>
       <div class="task-name">Cowork folder watcher build</div>
       <div class="task-status"><span class="badge badge-muted">Backlog</span></div>
     </div>
-
     <div class="task-item">
       <div class="task-num">009</div>
       <div class="task-name">AI scene drift prevention research</div>
       <div class="task-status"><span class="badge badge-red">High</span></div>
     </div>
-
     <div class="task-item">
       <div class="task-num">010</div>
       <div class="task-name">Local GPU workload audit</div>
@@ -638,14 +490,16 @@
     </div>
   </div>
 
-  <!-- ── INDAGO ATLAS PIPELINE ── -->
+  <!-- INDAGO PIPELINE -->
   <div class="card pipeline-card">
     <div class="card-title"><span class="ct-icon">🎬</span> Indago Atlas — Video 2 Pipeline</div>
     <div style="font-size:12px; color:var(--muted); margin-bottom:12px; font-family:var(--mono)">Printer Ink Scam</div>
     <div class="pipeline">
+      <div class="pipe-step active">Voice Clone<div class="ps-label">⛔ Do first</div></div>
+      <div class="pipe-arrow">→</div>
       <div class="pipe-step done">✓ Script V1<div class="ps-label">Written</div></div>
       <div class="pipe-arrow">→</div>
-      <div class="pipe-step active">Rewrite<div class="ps-label">Fix perspective</div></div>
+      <div class="pipe-step pending">Rewrite<div class="ps-label">Fix perspective</div></div>
       <div class="pipe-arrow">→</div>
       <div class="pipe-step pending">Voiceover<div class="ps-label">ElevenLabs</div></div>
       <div class="pipe-arrow">→</div>
@@ -657,10 +511,9 @@
     </div>
   </div>
 
-  <!-- ── SUBSCRIPTIONS ── -->
+  <!-- SUBSCRIPTIONS -->
   <div class="card">
     <div class="card-title"><span class="ct-icon">💳</span> Subscriptions</div>
-
     <div class="sub-row">
       <div><div class="sub-name">Claude Pro</div><div class="sub-note">All projects + API</div></div>
       <div class="sub-cost">$20</div>
@@ -674,14 +527,11 @@
       <div class="sub-cost">$10</div>
     </div>
     <div class="sub-row">
-      <div>
-        <div class="sub-name" style="color:var(--red)">CapCut ⚠️</div>
-        <div class="sub-note" style="color:var(--red)">CANCEL — replaced by DaVinci</div>
-      </div>
+      <div><div class="sub-name" style="color:var(--red)">CapCut ⚠️</div><div class="sub-note" style="color:var(--red)">CANCEL — replaced by DaVinci</div></div>
       <div class="sub-cost" style="color:var(--red)">???</div>
     </div>
     <div class="sub-row">
-      <div><div class="sub-name">Descript</div><div class="sub-note">Assess — likely cancel ($16)</div></div>
+      <div><div class="sub-name">Descript</div><div class="sub-note">Assess — likely cancel</div></div>
       <div class="sub-cost" style="color:var(--yellow)">$16</div>
     </div>
     <div class="sub-total">
@@ -690,128 +540,70 @@
     </div>
   </div>
 
-  <!-- ── SECURITY ── -->
+  <!-- SECURITY -->
   <div class="card">
     <div class="card-title"><span class="ct-icon">🔒</span> Security — JENNESSPC</div>
-
-    <div class="security-item">
-      <div>Windows Firewall</div>
-      <span class="badge badge-green">✅ On</span>
-    </div>
-    <div class="security-item">
-      <div>Password-Protected Sharing</div>
-      <span class="badge badge-green">✅ On</span>
-    </div>
-    <div class="security-item">
-      <div>Network Type</div>
-      <span class="badge badge-green">✅ Private</span>
-    </div>
-    <div class="security-item">
-      <div>Sleep Settings</div>
-      <span class="badge badge-yellow">⚠️ Set to Never</span>
-    </div>
-    <div class="security-item">
-      <div>External SSD (D:)</div>
-      <span class="badge badge-green">✅ Connected</span>
-    </div>
-    <div class="security-item">
-      <div>Python 3.14.3</div>
-      <span class="badge badge-green">✅ PATH confirmed</span>
-    </div>
+    <div class="security-item"><div>Windows Firewall</div><span class="badge badge-green">✅ On</span></div>
+    <div class="security-item"><div>Password-Protected Sharing</div><span class="badge badge-green">✅ On</span></div>
+    <div class="security-item"><div>Network Type</div><span class="badge badge-green">✅ Private</span></div>
+    <div class="security-item"><div>Sleep Settings</div><span class="badge badge-yellow">⚠️ Set to Never</span></div>
+    <div class="security-item"><div>External SSD (D:)</div><span class="badge badge-green">✅ Connected</span></div>
+    <div class="security-item"><div>Python 3.14.3</div><span class="badge badge-green">✅ PATH confirmed</span></div>
   </div>
 
-  <!-- ── IDEAS PARKING LOT ── -->
+  <!-- IDEAS -->
   <div class="card">
     <div class="card-title"><span class="ct-icon">💡</span> Ideas Parking Lot</div>
-
     <div class="idea-item">
       <div class="idea-dot"></div>
       <div>
-        <div class="idea-text">Claude email account — Chris sends tasks via email, Claude checks + replies async</div>
-        <div class="idea-date">Logged Mar 10 · DISCUSS → Gmail MCP + scheduled polling</div>
+        <div class="idea-text">Claude email account — send tasks via email, Claude checks + replies async</div>
+        <div class="idea-date">Mar 10 · DISCUSS → Gmail MCP + scheduled polling</div>
       </div>
     </div>
-
     <div class="idea-item">
       <div class="idea-dot"></div>
       <div>
-        <div class="idea-text">AI scene drift prevention — scour internet/YouTube/forums for latest techniques to lock consistency in generated animation</div>
-        <div class="idea-date">Logged Mar 10 · Task 009 queued · CRITICAL for Indago automation</div>
+        <div class="idea-text">AI scene drift prevention — Task 009 queued in Cowork</div>
+        <div class="idea-date">Mar 10 · CRITICAL for Indago automation pipeline</div>
       </div>
     </div>
-
     <div class="idea-item">
       <div class="idea-dot" style="background:var(--muted)"></div>
       <div>
-        <div class="idea-text">SaaS: AI Operating System for non-technical users — build from Chris's own system first</div>
-        <div class="idea-date">Logged earlier · Backlog · Research before building</div>
+        <div class="idea-text">SaaS: AI OS for non-technical users — build from this system first</div>
+        <div class="idea-date">Backlog · Research before building</div>
       </div>
     </div>
   </div>
 
-  <!-- ── TOOL LAUNCHER ── -->
+  <!-- TOOL LAUNCHER -->
   <div class="card tools-card">
     <div class="card-title"><span class="ct-icon">🚀</span> Tool Launcher</div>
     <div class="tools-grid">
-      <a href="https://claude.ai" target="_blank" class="tool-btn">
-        <div class="tool-icon">🤖</div><div class="tool-name">Claude</div><div class="tool-cat">AI</div>
-      </a>
-      <a href="https://console.anthropic.com" target="_blank" class="tool-btn">
-        <div class="tool-icon">🔑</div><div class="tool-name">Anthropic API</div><div class="tool-cat">Console</div>
-      </a>
-      <a href="https://www.midjourney.com/imagine" target="_blank" class="tool-btn">
-        <div class="tool-icon">🎨</div><div class="tool-name">Midjourney</div><div class="tool-cat">Images</div>
-      </a>
-      <a href="https://elevenlabs.io" target="_blank" class="tool-btn">
-        <div class="tool-icon">🎙️</div><div class="tool-name">ElevenLabs</div><div class="tool-cat">Voice</div>
-      </a>
-      <a href="https://studio.youtube.com" target="_blank" class="tool-btn">
-        <div class="tool-icon">📹</div><div class="tool-name">YouTube Studio</div><div class="tool-cat">Video</div>
-      </a>
-      <a href="https://www.etsy.com/your/shops/me/dashboard" target="_blank" class="tool-btn">
-        <div class="tool-icon">🛍️</div><div class="tool-name">Etsy Seller</div><div class="tool-cat">Publishing</div>
-      </a>
-      <a href="https://kdp.amazon.com" target="_blank" class="tool-btn">
-        <div class="tool-icon">📚</div><div class="tool-name">Amazon KDP</div><div class="tool-cat">Publishing</div>
-      </a>
-      <a href="https://www.teacherspayteachers.com/Sellers-Dashboard" target="_blank" class="tool-btn">
-        <div class="tool-icon">📐</div><div class="tool-name">TPT Dashboard</div><div class="tool-cat">Sara</div>
-      </a>
-      <a href="https://replicate.com" target="_blank" class="tool-btn">
-        <div class="tool-icon">⚡</div><div class="tool-name">Replicate</div><div class="tool-cat">Flux / AI</div>
-      </a>
-      <a href="https://apify.com" target="_blank" class="tool-btn">
-        <div class="tool-icon">🕷️</div><div class="tool-name">Apify</div><div class="tool-cat">Scraping</div>
-      </a>
-      <a href="https://zapier.com" target="_blank" class="tool-btn">
-        <div class="tool-icon">🔗</div><div class="tool-name">Zapier</div><div class="tool-cat">Automation</div>
-      </a>
-      <a href="https://dashboard.stripe.com" target="_blank" class="tool-btn">
-        <div class="tool-icon">💳</div><div class="tool-name">Stripe</div><div class="tool-cat">Billing</div>
-      </a>
+      <a href="https://claude.ai" target="_blank" class="tool-btn"><div class="tool-icon">🤖</div><div class="tool-name">Claude</div><div class="tool-cat">AI</div></a>
+      <a href="https://console.anthropic.com" target="_blank" class="tool-btn"><div class="tool-icon">🔑</div><div class="tool-name">Anthropic API</div><div class="tool-cat">Console</div></a>
+      <a href="https://www.midjourney.com/imagine" target="_blank" class="tool-btn"><div class="tool-icon">🎨</div><div class="tool-name">Midjourney</div><div class="tool-cat">Images</div></a>
+      <a href="https://elevenlabs.io" target="_blank" class="tool-btn"><div class="tool-icon">🎙️</div><div class="tool-name">ElevenLabs</div><div class="tool-cat">Voice</div></a>
+      <a href="https://studio.youtube.com" target="_blank" class="tool-btn"><div class="tool-icon">📹</div><div class="tool-name">YouTube Studio</div><div class="tool-cat">Video</div></a>
+      <a href="https://www.etsy.com/your/shops/me/dashboard" target="_blank" class="tool-btn"><div class="tool-icon">🛍️</div><div class="tool-name">Etsy Seller</div><div class="tool-cat">Publishing</div></a>
+      <a href="https://kdp.amazon.com" target="_blank" class="tool-btn"><div class="tool-icon">📚</div><div class="tool-name">Amazon KDP</div><div class="tool-cat">Publishing</div></a>
+      <a href="https://www.teacherspayteachers.com/Sellers-Dashboard" target="_blank" class="tool-btn"><div class="tool-icon">📐</div><div class="tool-name">TPT Dashboard</div><div class="tool-cat">Sara</div></a>
+      <a href="https://replicate.com" target="_blank" class="tool-btn"><div class="tool-icon">⚡</div><div class="tool-name">Replicate</div><div class="tool-cat">Flux / AI</div></a>
+      <a href="https://apify.com" target="_blank" class="tool-btn"><div class="tool-icon">🕷️</div><div class="tool-name">Apify</div><div class="tool-cat">Scraping</div></a>
+      <a href="https://zapier.com" target="_blank" class="tool-btn"><div class="tool-icon">🔗</div><div class="tool-name">Zapier</div><div class="tool-cat">Automation</div></a>
+      <a href="https://dashboard.stripe.com" target="_blank" class="tool-btn"><div class="tool-icon">💳</div><div class="tool-name">Stripe</div><div class="tool-cat">Billing</div></a>
     </div>
   </div>
 
-  <!-- ── PC SPECS ── -->
+  <!-- PC SPECS -->
   <div class="card">
     <div class="card-title"><span class="ct-icon">🖥️</span> System — JENNESSPC</div>
     <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-label">GPU</div>
-        <div class="stat-value" style="font-size:11px">RTX 5070 Ti</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">VRAM</div>
-        <div class="stat-value">16 GB</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">RAM</div>
-        <div class="stat-value">32 GB</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Python</div>
-        <div class="stat-value" style="font-size:11px; color:var(--green)">3.14.3 ✓</div>
-      </div>
+      <div class="stat-box"><div class="stat-label">GPU</div><div class="stat-value" style="font-size:11px">RTX 5070 Ti</div></div>
+      <div class="stat-box"><div class="stat-label">VRAM</div><div class="stat-value">16 GB</div></div>
+      <div class="stat-box"><div class="stat-label">RAM</div><div class="stat-value">32 GB</div></div>
+      <div class="stat-box"><div class="stat-label">Python</div><div class="stat-value" style="font-size:11px; color:var(--green)">3.14.3 ✓</div></div>
     </div>
     <div style="margin-top:12px; padding:10px 12px; background:var(--surface2); border-radius:8px; font-size:11px; color:var(--muted); font-family:var(--mono);">
       D:\ — Crucial X9 4TB — must always be connected
@@ -821,6 +613,55 @@
 </div>
 
 <script>
+  // ── PIN LOGIC ──
+  const CORRECT = '1976';
+  let entered = '';
+
+  function pinPress(digit) {
+    if (entered.length >= 4) return;
+    entered += digit;
+    updateDots();
+    if (entered.length === 4) {
+      setTimeout(() => {
+        if (entered === CORRECT) {
+          document.getElementById('pin-screen').classList.add('hidden');
+        } else {
+          errorShake();
+          setTimeout(() => { entered = ''; updateDots(false); }, 600);
+        }
+      }, 150);
+    }
+  }
+
+  function pinDel() {
+    entered = entered.slice(0, -1);
+    updateDots();
+  }
+
+  function updateDots(clear) {
+    for (let i = 0; i < 4; i++) {
+      const dot = document.getElementById('d' + i);
+      dot.classList.remove('filled', 'error');
+      if (i < entered.length) dot.classList.add('filled');
+    }
+  }
+
+  function errorShake() {
+    for (let i = 0; i < 4; i++) {
+      const dot = document.getElementById('d' + i);
+      dot.classList.remove('filled');
+      dot.classList.add('error');
+    }
+  }
+
+  // Keyboard support
+  document.addEventListener('keydown', e => {
+    if (document.getElementById('pin-screen').classList.contains('hidden')) return;
+    if (e.key >= '0' && e.key <= '9') pinPress(e.key);
+    if (e.key === 'Backspace') pinDel();
+  });
+
+  // ── CLOCK ──
   function updateClock() {
     const now = new Date();
     const d = now.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' });
